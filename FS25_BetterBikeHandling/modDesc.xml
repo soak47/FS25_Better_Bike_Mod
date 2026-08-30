@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<modDesc descVersion="107">
+    <author>Warren Nelson</author>
+    <version>0.1.0.16</version>
+    <iconFilename>icon.dds</iconFilename>
+
+    <title>
+        <en>Better Bike Handling Beta</en>
+    </title>
+
+    <description>
+        <en><![CDATA[
+Diagnostic-first handling prototype for FS25 motorbikes.
+
+Phase 1 features:
+- Space activates the stock rear-heavy brake split and adds controlled steering-driven slide rotation
+- Left Shift plus throttle gives an immediate lift; W taps retain brief balance support, and wheelie mode exits automatically when the front stays down
+- W leans forward/nose-down and S leans back/nose-up while airborne, with a brief extra response on each fresh tap
+- Steering controls airborne roll, with the same brief tap response before returning to weighted control
+- Gentle automatic roll recovery engages only beyond 55 degrees of sideways lean
+- Holding Shift+S ramps in dedicated backflip torque
+- Speed-dependent physical lean and reduced high-speed steering authority
+- Corrected steering-driven bike/rider lean into corners, up to 38 degrees
+- Flow-preserving landing damping and capped forward-momentum retention for safe wheel-first touchdowns
+- Server-authoritative physics for multiplayer
+- Left Alt+B toggles handling diagnostics
+- Crash severity is measured but does not eject the rider
+
+This is an unvalidated private testing build. Test with the base-game Aprilia RX 125
+in a disposable save and inspect log.txt before multiplayer use.
+        ]]></en>
+    </description>
+
+    <multiplayer supported="true" />
+
+    <specializations>
+        <specialization name="betterBikeHandling" className="BetterBikeHandling" filename="scripts/BetterBikeHandling.lua" />
+    </specializations>
+
+    <extraSourceFiles>
+        <sourceFile filename="scripts/main.lua" />
+    </extraSourceFiles>
+
+    <actions>
+        <action name="BBH_REAR_BRAKE" category="VEHICLE" />
+        <action name="BBH_WHEELIE" category="VEHICLE" />
+        <action name="BBH_TOGGLE_DIAGNOSTICS" category="VEHICLE" />
+    </actions>
+
+    <inputBinding>
+        <actionBinding action="BBH_REAR_BRAKE">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_space" />
+        </actionBinding>
+        <actionBinding action="BBH_WHEELIE">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lshift" />
+        </actionBinding>
+        <actionBinding action="BBH_TOGGLE_DIAGNOSTICS">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lalt KEY_b" />
+        </actionBinding>
+    </inputBinding>
+
+    <l10n>
+        <text name="input_BBH_REAR_BRAKE"><en>Bike rear brake / slide</en></text>
+        <text name="input_BBH_WHEELIE"><en>Initiate bike wheelie</en></text>
+        <text name="input_BBH_TOGGLE_DIAGNOSTICS"><en>Toggle bike handling diagnostics</en></text>
+    </l10n>
+</modDesc>

@@ -1,0 +1,4 @@
+*.dds binary
+*.lua text eol=lf
+*.ps1 text eol=crlf
+*.xml text eol=lf
